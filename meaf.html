@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08060d">
+  <title>Mandarina </title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background: #08060d;
+      color: #fff3fa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      isolation: isolate;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      overflow: hidden;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 47%, rgb(116 62 19 / 20%), transparent 48%),
+        #08060d;
+    }
+
+    .star-field {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle 2px at 8% 16%, #ffe9b8 0 0.7px, rgb(255 220 157 / 30%) 1.2px, transparent 2px),
+        radial-gradient(circle 1px at 19% 73%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 2px at 27% 31%, #ffe9b8 0 0.7px, rgb(255 220 157 / 25%) 1.2px, transparent 2px),
+        radial-gradient(circle 1px at 38% 88%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 2px at 47% 19%, #ffe9b8 0 0.7px, rgb(255 220 157 / 25%) 1.2px, transparent 2px),
+        radial-gradient(circle 1px at 59% 79%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 2px at 68% 12%, #ffe9b8 0 0.7px, rgb(255 220 157 / 30%) 1.2px, transparent 2px),
+        radial-gradient(circle 1px at 77% 66%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 2px at 89% 28%, #ffe9b8 0 0.7px, rgb(255 220 157 / 25%) 1.2px, transparent 2px),
+        radial-gradient(circle 1px at 95% 84%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 13% 45%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 2px at 33% 58%, #ffe9b8 0 0.7px, rgb(255 220 157 / 25%) 1.2px, transparent 2px),
+        radial-gradient(circle 1px at 53% 48%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 2px at 72% 91%, #ffe9b8 0 0.7px, rgb(255 220 157 / 25%) 1.2px, transparent 2px),
+        radial-gradient(circle 1px at 84% 49%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 4% 34%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 16% 9%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 24% 91%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 31% 12%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 41% 39%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 49% 68%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 57% 7%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 64% 57%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 74% 37%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 82% 8%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 92% 61%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 7% 81%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 22% 53%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 36% 76%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 45% 94%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 61% 29%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 69% 49%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 79% 94%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 87% 76%, #fff4d6 0 0.6px, transparent 1px),
+        radial-gradient(circle 1px at 98% 43%, #fff4d6 0 0.6px, transparent 1px);
+      opacity: 0.62;
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .message-layer {
+      position: fixed;
+      z-index: 1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .message-bubble {
+      position: absolute;
+      max-width: min(190px, 30vw);
+      padding: 11px 15px;
+      border: 1px solid rgb(255 218 162 / 48%);
+      border-radius: 18px 18px 18px 5px;
+      background: rgb(255 226 183 / 12%);
+      box-shadow: 0 0 22px rgb(255 167 78 / 12%);
+      color: #ffe4c2;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      text-align: center;
+      transform: translate(-50%, -50%);
+      animation: message-float var(--float-time, 8s) ease-in-out infinite alternate;
+      backdrop-filter: blur(5px);
+    }
+
+    .message-bubble::after {
+      position: absolute;
+      bottom: -6px;
+      left: 17px;
+      width: 10px;
+      height: 10px;
+      border-right: 1px solid rgb(255 218 162 / 48%);
+      border-bottom: 1px solid rgb(255 218 162 / 48%);
+      background: #302316;
+      content: "";
+      transform: rotate(45deg);
+    }
+
+    .garden {
+      position: relative;
+      display: grid;
+      width: min(86vw, 360px);
+      height: 390px;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .halo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgb(255 196 108 / 12%);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .orbit {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .orbit-track {
+      position: absolute;
+      inset: 0;
+      animation: spin 9s linear infinite;
+    }
+
+    .orbit-light {
+      position: absolute;
+      top: 16px;
+      left: calc(50% - 4px);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ffe4a3;
+      box-shadow: 0 0 14px 4px rgb(255 228 163 / 55%);
+    }
+
+    .orange {
+      position: relative;
+      width: 220px;
+      height: 260px;
+      animation: float 3.8s ease-in-out infinite;
+    }
+
+    .fruit {
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      width: 190px;
+      height: 190px;
+      border: 2px solid rgb(255 226 142 / 60%);
+      border-radius: 48% 52% 50% 50%;
+      background:
+        radial-gradient(circle at 25% 35%, rgb(255 220 121 / 68%) 0 1px, transparent 2px),
+        radial-gradient(circle at 72% 28%, rgb(255 220 121 / 58%) 0 1px, transparent 2px),
+        radial-gradient(circle at 66% 70%, rgb(195 75 13 / 20%) 0 1px, transparent 2px),
+        radial-gradient(ellipse at 32% 24%, #ffd970 0, #ffad2e 30%, #ff8619 66%, #e95d12 100%);
+      background-size: 31px 29px, 37px 33px, 27px 35px, 100% 100%;
+      box-shadow:
+        inset -12px -15px 25px rgb(165 59 12 / 20%),
+        inset 9px 10px 19px rgb(255 245 184 / 25%),
+        0 0 36px rgb(255 139 35 / 25%);
+      transform: translateX(-50%);
+      animation: wiggle 4.2s ease-in-out infinite;
+    }
+
+    .leaf {
+      position: absolute;
+      z-index: 1;
+      top: 19px;
+      left: 50%;
+      width: 54px;
+      height: 29px;
+      border: 1px solid rgb(217 255 165 / 45%);
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(145deg, #b5e66d, #4a9b45 78%);
+      box-shadow: 0 0 16px rgb(127 205 82 / 22%);
+      transform-origin: right bottom;
+    }
+
+    .leaf-left {
+      transform: translateX(-88%) rotate(16deg);
+    }
+
+    .leaf-right {
+      transform: translateX(-12%) rotate(72deg) scaleX(-1);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+    }
+
+    .eye {
+      position: absolute;
+      top: 72px;
+      width: 13px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4b2d1b;
+    }
+
+    .eye-left {
+      left: 66px;
+    }
+
+    .eye-right {
+      right: 66px;
+    }
+
+    .cheek {
+      position: absolute;
+      top: 104px;
+      width: 22px;
+      height: 11px;
+      border-radius: 50%;
+      background: rgb(255 111 91 / 55%);
+      filter: blur(1px);
+    }
+
+    .cheek-left {
+      left: 42px;
+    }
+
+    .cheek-right {
+      right: 42px;
+    }
+
+    .smile {
+      position: absolute;
+      top: 100px;
+      left: 50%;
+      width: 26px;
+      height: 15px;
+      border-bottom: 3px solid #70401f;
+      border-radius: 0 0 50% 50%;
+      transform: translateX(-50%);
+    }
+
+    .ground-glow {
+      position: absolute;
+      bottom: 30px;
+      width: 140px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgb(255 151 52 / 17%);
+      filter: blur(13px);
+      animation: glow 3.8s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    p {
+      margin: 4px 0 0;
+      color: #b7a5b8;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+    }
+
+    .message-form {
+      display: flex;
+      justify-self: center;
+      width: min(100%, 340px);
+      gap: 8px;
+      margin-top: 12px;
+      translate: 12px 0;
+    }
+
+    .message-form.shake {
+      animation: shake 0.48s ease;
+    }
+
+    .message-input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px 15px;
+      border: 1px solid rgb(255 219 169 / 28%);
+      border-radius: 999px;
+      outline: none;
+      background: rgb(255 255 255 / 5%);
+      color: #fff3e5;
+      font: inherit;
+    }
+
+    .message-input::placeholder {
+      color: #aa9ba7;
+    }
+
+    .message-input:focus-visible,
+    .message-button:focus-visible {
+      outline: 2px solid #ffc16a;
+      outline-offset: 3px;
+    }
+
+    .message-button {
+      padding: 0 18px;
+      border: 1px solid rgb(255 214 154 / 55%);
+      border-radius: 999px;
+      background: #ffab47;
+      color: #321b0b;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 700;
+    }
+
+    .message-button:hover {
+      background: #ffc16a;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(7px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { rotate: -2deg; }
+      50% { rotate: 2deg; }
+    }
+
+    @keyframes glow {
+      0%, 100% { opacity: 0.55; transform: scaleX(0.85); }
+      50% { opacity: 1; transform: scaleX(1.1); }
+    }
+
+    @keyframes message-float {
+      from { translate: 0 8px; }
+      to { translate: 0 -16px; }
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.35; }
+      to { opacity: 0.8; }
+    }
+
+    @keyframes shake {
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+
+    @media (max-width: 560px) {
+      .message-bubble {
+        max-width: 30vw;
+        padding: 9px 11px;
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (max-height: 560px) {
+      .garden {
+        height: 315px;
+        transform: scale(0.8);
+        margin: -30px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="star-field" aria-hidden="true"></div>
+  <div id="message-layer" class="message-layer" aria-hidden="true"></div>
+  <main>
+    <div class="garden" role="img" aria-label="A cute smiling orange gently floating in the night">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="orbit" aria-hidden="true">
+        <div class="orbit-track">
+          <span class="orbit-light"></span>
+        </div>
+      </div>
+      <div class="orange" aria-hidden="true">
+        <span class="leaf leaf-left"></span>
+        <span class="leaf leaf-right"></span>
+        <div class="fruit">
+          <div class="face">
+            <span class="eye eye-left"></span>
+            <span class="eye eye-right"></span>
+            <span class="cheek cheek-left"></span>
+            <span class="cheek cheek-right"></span>
+            <span class="smile"></span>
+          </div>
+        </div>
+      </div>
+      <div class="ground-glow" aria-hidden="true"></div>
+    </div>
+    <h1>Mandarina</h1>
+    <p>I say let it out my friend</p>
+    <form id="message-form" class="message-form">
+      <label class="sr-only" for="message-input">Write a message for the orange</label>
+      <input id="message-input" class="message-input" type="text" maxlength="100" placeholder="Write a little message..." autocomplete="off" required>
+      <button class="message-button" type="submit">Send</button>
+    </form>
+    <p id="message-status" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+  <script>
+    const messageForm = document.querySelector("#message-form");
+    const messageInput = document.querySelector("#message-input");
+    const messageLayer = document.querySelector("#message-layer");
+    const messageStatus = document.querySelector("#message-status");
+    const messageLimit = 100;
+
+    function placeMessage(bubble, placedBubbles) {
+      const width = bubble.offsetWidth;
+      const height = bubble.offsetHeight;
+      const padding = 12;
+      const maxLeft = Math.max(padding, window.innerWidth - width - padding);
+      const maxTop = Math.max(padding, window.innerHeight - height - padding);
+      const protectedAreas = Array.from(document.querySelectorAll(".garden, h1, main > p:not(.sr-only), .message-form"))
+        .map((element) => {
+          const rect = element.getBoundingClientRect();
+          return {
+            left: rect.left - 12,
+            top: rect.top - 12,
+            right: rect.right + 12,
+            bottom: rect.bottom + 12
+          };
+        });
+      let bestPosition = { left: padding, top: padding };
+      let lowestOverlap = Infinity;
+
+      for (let attempt = 0; attempt < 80; attempt += 1) {
+        const left = padding + Math.random() * (maxLeft - padding);
+        const top = padding + Math.random() * (maxTop - padding);
+        let overlap = 0;
+
+        for (const other of placedBubbles) {
+          const overlapWidth = Math.max(0, Math.min(left + width, other.left + other.width) - Math.max(left, other.left));
+          const overlapHeight = Math.max(0, Math.min(top + height, other.top + other.height) - Math.max(top, other.top));
+          overlap += overlapWidth * overlapHeight;
+        }
+
+        for (const area of protectedAreas) {
+          const overlapWidth = Math.max(0, Math.min(left + width, area.right) - Math.max(left, area.left));
+          const overlapHeight = Math.max(0, Math.min(top + height, area.bottom) - Math.max(top, area.top));
+          overlap += overlapWidth * overlapHeight * 10;
+        }
+
+        if (overlap < lowestOverlap) {
+          lowestOverlap = overlap;
+          bestPosition = { left, top };
+        }
+
+        if (overlap === 0) {
+          break;
+        }
+      }
+
+      bubble.style.left = `${bestPosition.left + width / 2}px`;
+      bubble.style.top = `${bestPosition.top + height / 2}px`;
+      return { ...bestPosition, width, height };
+    }
+
+    function randomizeMessages() {
+      const placedBubbles = [];
+
+      for (const bubble of messageLayer.children) {
+        placedBubbles.push(placeMessage(bubble, placedBubbles));
+      }
+    }
+
+    window.addEventListener("resize", randomizeMessages);
+
+    messageForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = messageInput.value.trim();
+
+      if (messageLayer.children.length >= messageLimit) {
+        messageInput.value = "";
+        messageInput.placeholder = `Limited to ${messageLimit} messages only.`;
+        messageForm.classList.remove("shake");
+        void messageForm.offsetWidth;
+        messageForm.classList.add("shake");
+        messageStatus.textContent = `Limited to ${messageLimit} messages only.`;
+        return;
+      }
+
+      if (!text) {
+        messageInput.focus();
+        return;
+      }
+
+      const bubble = document.createElement("span");
+      bubble.className = "message-bubble";
+      bubble.style.setProperty("--float-time", `${7 + Math.random() * 4}s`);
+      bubble.textContent = text;
+      messageLayer.append(bubble);
+      const placedBubbles = Array.from(messageLayer.children)
+        .filter((message) => message !== bubble)
+        .map((message) => ({
+          left: parseFloat(message.style.left) - message.offsetWidth / 2,
+          top: parseFloat(message.style.top) - message.offsetHeight / 2,
+          width: message.offsetWidth,
+          height: message.offsetHeight
+        }));
+      placeMessage(bubble, placedBubbles);
+
+      messageInput.value = "";
+      messageStatus.textContent = "Your message is floating around the orange.";
+      messageInput.focus();
+    });
+  </script>
+</body>
+</html>
